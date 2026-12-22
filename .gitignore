@@ -1,30 +1,229 @@
-# Python cache & virtual environments
-__pycache__/
-*.py[cod]
-*$py.class
-.venv/
-venv/
-env/
-.env
+# =============================================================================
+# DeepFake Detection FYP — Permanent GitHub Security & Upload Protection
+# =============================================================================
 
-# Dataset & local data (4.39 GB Cleaned dataset + splits/reports)
+# 1. Environment Variables & Local Secrets (allow non-secret .env.example templates)
+.env
+.env.*
+*.env
+.flaskenv
+!.env.example
+!backend/.env.example
+
+# 2. API Keys, Access Tokens, Passwords & Secret Credentials
+secrets/
+secret/
+*secret*.json
+*secret*.yaml
+*secret*.yml
+*secret*.toml
+*secret*.ini
+*secret*.cfg
+*secret*.txt
+*credential*
+*credentials*
+*.token
+*token*.json
+*token*.txt
+api_keys.*
+apikeys.*
+kaggle.json
+client_secret*.json
+serviceAccountKey*.json
+*-firebase-adminsdk-*.json
+google-services*.json
+GoogleService-Info.plist
+*password*
+*.pwd
+*.passwd
+.pgpass
+.my.cnf
+.netrc
+.htpasswd
+
+# 3. Private Keys, TLS Certificates & SSL Material
+backend/certs/
+certs/
+ssl/
+private/
+*.key
+*.pem
+*.crt
+*.cer
+*.csr
+*.der
+*.p12
+*.pfx
+*.jks
+*.keystore
+*.p8
+*.ppk
+id_rsa
+id_rsa.*
+id_ed25519
+id_ed25519.*
+
+# 4. Authentication Sessions & Local Secret Config Overrides
+flask_session/
+sessions/
+*.session
+*.sess
+cookies.txt
+*.cookie
+auth.json
+token.json
+token.pickle
+instance/
+config.local.*
+local_settings.py
+settings.local.*
+*.local.json
+*.local.yaml
+*.local.yml
+*.local.toml
+*.local.ini
+
+# 5. Database Dumps & Local Database Files
+*.db
+*.db-journal
+*.db-shm
+*.db-wal
+*.sqlite
+*.sqlite3
+*.sql
+*.dump
+dump.rdb
+*.rdb
+*.mdb
+*.accdb
+
+# 6. Logs, Temporary Files & Caches
+*.log
+*.log.*
+logs/
+log/
+tmp/
+temp/
+*.tmp
+*.temp
+*.swp
+*.swo
+*~
+.cache/
+cache/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.tox/
+.coverage
+coverage.xml
+htmlcov/
+.hypothesis/
+.webassets-cache/
+
+# 7. Datasets & Packaging Archives (4.4+ GB local dataset, splits & reports)
 backend/DF-DATASET/
+DF-DATASET/
+datasets/
+dataset/
 dataset_count.py/
 validation_report.txt
-
-# Audit reports & Kaggle packaging
-audit_reports/
 kaggle_package/
 kaggle_package.zip
 
-# Model checkpoints: ignore old/backup/training models, keep ONLY the 16.8 MB inference checkpoint
+# 8. Large Model Weights (.pth, .pt, etc.)
+# Block all PyTorch/ML weights by default; keep ONLY the explicitly approved
+# 16.8 MB deployment inference checkpoint already tracked in commit 0237792.
+*.pth
+*.pt
+*.ckpt
+*.safetensors
+*.h5
+*.hdf5
+*.pb
+*.weights
+*.pkl
+*.pickle
+*.joblib
 backend/model/*.pth
 backend/model/experiments/*
 !backend/model/experiments/
 !backend/model/experiments/efficientnet_b0_new_best_inference.pth
 
-# IDE & OS metadata
+# 9. User Uploads & Private Testing Data
+backend/debug_uploads/
+debug_uploads/
+backend/uploads/*
+!backend/uploads/.gitkeep
+uploads/*
+!uploads/.gitkeep
+user_uploads/
+test_uploads/
+private_data/
+private_tests/
+
+# 10. Backups, Audit Artifacts & Archives
+audit_reports/
+backend/audit_reports/
+backups/
+backup/
+*backup*/
+*.bak
+*.backup
+*.orig
+*.old
+*.zip
+*.tar
+*.tar.gz
+*.tgz
+*.7z
+*.rar
+
+# 11. Python Environment & Build Artifacts
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+.venv/
+venv/
+env/
+ENV/
+env.bak/
+venv.bak/
+
+# 12. Jupyter Notebook Checkpoints
+.ipynb_checkpoints/
+*/.ipynb_checkpoints/*
+
+# 13. Windows, macOS & IDE Metadata
+Thumbs.db
+Thumbs.db:encryptable
+ehthumbs.db
+ehthumbs_vista.db
+[Dd]esktop.ini
+$RECYCLE.BIN/
+*.lnk
+*.stackdump
+.DS_Store
+._*
 .vscode/
 .idea/
-.DS_Store
-Thumbs.db
+*.sublime-*
+*.code-workspace

@@ -887,6 +887,172 @@ h1, h2, h3, h4 {
 .bar-fill.real { background: var(--color-real); box-shadow: 0 0 10px var(--color-real-glow); }
 .bar-fill.fake { background: var(--color-fake); box-shadow: 0 0 10px var(--color-fake-glow); }
 
+/* Multi-Face Analysis Cards & Grid */
+.multi-face-container {
+    background: rgba(4, 7, 12, 0.45);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 14px;
+    padding: 22px;
+    text-align: left;
+    margin-top: 15px;
+}
+
+.multi-face-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 16px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.multi-face-header h4 {
+    font-size: 16px;
+    color: #ffffff;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0;
+}
+
+.multi-face-count-badge {
+    background: rgba(0, 242, 254, 0.12);
+    border: 1px solid rgba(0, 242, 254, 0.3);
+    color: var(--accent-cyan);
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.faces-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 14px;
+}
+
+.face-card {
+    background: rgba(13, 20, 32, 0.65);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 12px;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.face-card:hover {
+    transform: translateY(-2px);
+}
+
+.face-card.real {
+    border-color: rgba(0, 255, 102, 0.3);
+    background: rgba(0, 255, 102, 0.03);
+}
+
+.face-card.fake {
+    border-color: rgba(255, 51, 102, 0.35);
+    background: rgba(255, 51, 102, 0.04);
+}
+
+.face-card.uncertain {
+    border-color: rgba(245, 158, 11, 0.35);
+    background: rgba(245, 158, 11, 0.04);
+}
+
+.face-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.face-card-title {
+    font-weight: 600;
+    font-size: 14px;
+    color: #ffffff;
+}
+
+.face-badge {
+    font-size: 10.5px;
+    font-weight: 700;
+    padding: 3px 8px;
+    border-radius: 12px;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+}
+
+.face-badge.real {
+    color: var(--color-real);
+    background: rgba(0, 255, 102, 0.12);
+}
+
+.face-badge.fake {
+    color: var(--color-fake);
+    background: rgba(255, 51, 102, 0.12);
+}
+
+.face-badge.uncertain {
+    color: #f59e0b;
+    background: rgba(245, 158, 11, 0.12);
+}
+
+.face-bbox {
+    font-size: 11px;
+    color: #64748b;
+    font-family: monospace;
+}
+
+.face-mini-bars {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.face-mini-row {
+    display: flex;
+    justify-content: space-between;
+    font-size: 11.5px;
+    color: #94a3b8;
+}
+
+.face-mini-bar-bg {
+    width: 100%;
+    height: 4px;
+    background: rgba(255, 255, 255, 0.08);
+    border-radius: 2px;
+    overflow: hidden;
+}
+
+.face-mini-fill.real {
+    height: 100%;
+    background: var(--color-real);
+}
+
+.face-mini-fill.fake {
+    height: 100%;
+    background: var(--color-fake);
+}
+
+/* Uncertain Status Styles */
+.result-card-header.uncertain {
+    background: rgba(245, 158, 11, 0.03);
+    border: 1px solid rgba(245, 158, 11, 0.2);
+    box-shadow: 0 0 25px rgba(245, 158, 11, 0.05);
+}
+.radial-progress.uncertain { stroke: #f59e0b; filter: drop-shadow(0 0 6px rgba(245, 158, 11, 0.4)); }
+.result-badge.uncertain {
+    color: #f59e0b;
+    background: rgba(245, 158, 11, 0.1);
+    border: 1px solid rgba(245, 158, 11, 0.25);
+}
+.radial-label.uncertain { color: #f59e0b; }
+.result-card-header.fake_detected {
+    background: rgba(255, 51, 102, 0.03);
+    border: 1px solid rgba(255, 51, 102, 0.15);
+    box-shadow: 0 0 25px rgba(255, 51, 102, 0.05);
+}
+
 /* Diagnostic Details Card */
 .diagnostic-card {
     text-align: left;

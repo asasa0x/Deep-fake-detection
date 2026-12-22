@@ -872,6 +872,17 @@
                     </div>
                 </div>
 
+                <!-- Multi-Face Inspection Grid (Dynamically revealed when multiple faces detected) -->
+                <div class="multi-face-container" id="multiFaceContainer" style="display: none;">
+                    <div class="multi-face-header">
+                        <h4><i data-lucide="users"></i> Detected Faces Breakdown</h4>
+                        <span class="multi-face-count-badge" id="multiFaceCountBadge">0 Faces</span>
+                    </div>
+                    <div class="faces-grid" id="facesGrid">
+                        <!-- Populated by script.js -->
+                    </div>
+                </div>
+
                 <div class="diagnostic-card">
                     <h4><i data-lucide="terminal"></i> Dynamic AI Diagnostics</h4>
                     <ul id="diagnosticList">
